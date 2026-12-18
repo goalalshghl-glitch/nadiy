@@ -19,7 +19,7 @@ export function BasicsFields(props: { v: BasicsValue; set: (v: BasicsValue) => v
         <input className="input" value={v.name} onChange={(e) => set({ ...v, name: e.target.value })} autoComplete="given-name" />
       </Field>
       <Field label="تاريخ الميلاد" hint="يُستخدم لاختيار المعايير المناسبة لعمرك">
-        <input className="input" type="date" value={v.birthDate} max={today()} onChange={(e) => set({ ...v, birthDate: e.target.value })} />
+        <BirthDateInput value={v.birthDate} onChange={(d) => set({ ...v, birthDate: d })} />
       </Field>
       <Seg label="الجنس (يُستخدم في المعادلات التي تحتاجه فقط)" value={v.sex} onChange={(s) => set({ ...v, sex: s })}
         options={[{ value: 'male', label: 'ذكر' }, { value: 'female', label: 'أنثى' }]} />
@@ -161,4 +161,27 @@ export function profileToForms(p: Profile): { basics: BasicsValue; training: Tra
     basics: { name: p.name, birthDate: p.birthDate, sex: p.sex, heightCm: String(p.heightCm) },
     training: { experience: p.experience, trainingDays: p.trainingDays, activity: p.activity, gymType: p.gymType, equipment: p.equipment },
   }
+}
+
+/** تاريخ الميلاد بالكتابة (يوم / شهر / سنة) بدل التقويم */
+export function BirthDateInput(props: { value: string; onChange: (iso: string) => void }) {
+  const [y0, m0, d0] = props.value ? props.value.split('-') : ['', '', '']
+  const [d, setD] = useState(d0 ? String(Number(d0)) : '')
+  const [m, setM] = useState(m0 ? String(Number(m0)) : '')
+  const [y, setY] = useState(y0 ?? '')
+  const emit = (dd: string, mm: string, yy: string) => {
+    const di = Number(dd), mi = Number(mm), yi = Number(yy)
+    const p = (n: number) => String(n).padStart(2, '0')
+    const iso = `${yi}-${p(mi)}-${p(di)}`
+    const ok = yy.length === 4 && mi >= 1 && mi <= 12 && di >= 1 && di <= 31 && new Date(iso + 'T12:00:00').getDate() === di && iso <= today()
+    props.onChange(ok ? iso : '')
+  }
+  const only = (s: string, n: number) => s.replace(/[٠-٩]/g, (c) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/\D/g, '').slice(0, n)
+  return (
+    <div className="date3">
+      <input className="input" inputMode="numeric" placeholder="اليوم" aria-label="يوم الميلاد" value={d} onChange={(e) => { const x = only(e.target.value, 2); setD(x); emit(x, m, y) }} />
+      <input className="input" inputMode="numeric" placeholder="الشهر" aria-label="شهر الميلاد" value={m} onChange={(e) => { const x = only(e.target.value, 2); setM(x); emit(d, x, y) }} />
+      <input className="input" inputMode="numeric" placeholder="السنة" aria-label="سنة الميلاد" value={y} onChange={(e) => { const x = only(e.target.value, 4); setY(x); emit(d, m, x) }} />
+    </div>
+  )
 }

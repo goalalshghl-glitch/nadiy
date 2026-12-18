@@ -295,3 +295,6 @@ details.explain[open] summary { margin-bottom: var(--s2); }
 .scan-box i { position: absolute; inset: 30% 12%; border: 2px solid var(--accent); border-radius: 12px; }
 
 .page-loading { min-height: 60vh; }
+
+.date3 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: var(--s2); }
+.date3 .input { text-align: center; direction: ltr; }
