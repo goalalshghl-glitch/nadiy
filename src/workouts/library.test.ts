@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest'
+import { EXERCISE_LIST, alternativesFor, canDo, searchExercises } from './library'
+import { GROUP_AR, MUSCLE_AR, availableEquipment } from './muscles'
+import { REFERENCES } from '../references/references'
+
+describe('مكتبة التمارين', () => {
+  it('المعرفات فريدة والبيانات كاملة', () => {
+    const ids = EXERCISE_LIST.map((e) => e.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const e of EXERCISE_LIST) {
+      expect(e.ar && e.en && e.desc).toBeTruthy()
+      expect(e.steps.length).toBeGreaterThanOrEqual(3)
+      expect(e.primary.length).toBeGreaterThan(0)
+      for (const m of [...e.primary, ...e.secondary]) expect(MUSCLE_AR[m], `${e.id}:${m}`).toBeDefined()
+      for (const a of e.alts) expect(ids, `${e.id} → ${a}`).toContain(a)
+      if (e.refId) expect(REFERENCES[e.refId], e.refId).toBeDefined()
+    }
+  })
+  it('كل مجموعة عضلية فيها 3 تمارين على الأقل', () => {
+    for (const g of Object.keys(GROUP_AR)) expect(EXERCISE_LIST.filter((e) => e.group === g).length, g).toBeGreaterThanOrEqual(3)
+  })
+  it('وزن الجسم فقط: كل التمارين المتاحة لا تحتاج أدوات', () => {
+    const av = availableEquipment('bodyweight', [])
+    const ok = EXERCISE_LIST.filter((e) => canDo(e, av))
+    expect(ok.length).toBeGreaterThan(15)
+    expect(ok.every((e) => e.equipment.every((q) => q === 'bodyweight'))).toBe(true)
+  })
+  it('أدوات منزلية: الدمبلز المختارة تُفعّل تمارينها', () => {
+    const av = availableEquipment('home_basic', ['دمبلز'])
+    expect(av.has('dumbbell')).toBe(true)
+    expect(av.has('barbell')).toBe(false)
+  })
+  it('البدائل تحترم الأدوات المتاحة', () => {
+    const av = availableEquipment('bodyweight', [])
+    const alts = alternativesFor('bb_bench', av)
+    expect(alts.map((a) => a.id)).toContain('pushup')
+    expect(alts.every((a) => canDo(a, av))).toBe(true)
+  })
+  it('البحث بالعربي والإنجليزي', () => {
+    expect(searchExercises('سكوات').length).toBeGreaterThan(2)
+    expect(searchExercises('bench').map((e) => e.id)).toContain('bb_bench')
+  })
+})
