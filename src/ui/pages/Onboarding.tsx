@@ -1,4 +1,5 @@
 import { googleReady, signInWithGoogle } from '../../auth/supabase'
+import { currentSpace, GUEST } from '../../auth/space'
 import { useState } from 'react'
 import { Dumbbell } from 'lucide-react'
 import { BasicsFields, basicsErrors, GoalFields, goalError, goalTargetOrNull, TrainingFields, type BasicsValue, type GoalValue, type TrainingValue } from '../components/forms'
@@ -39,7 +40,7 @@ export default function Onboarding() {
           <div className="brand"><span className="brand-mark"><Dumbbell size={20} /></span>ناديي <span className="faint" style={{ fontWeight: 600 }}>NADIY</span></div>
           <div className="tagline">Your Body. Your Plan. Your Progress.</div>
         </div>
-        {googleReady && step === 0 && (
+        {googleReady && currentSpace() === GUEST && step === 0 && (
           <button type="button" className="btn btn-ghost btn-sm" style={{ alignSelf: 'flex-start' }} onClick={() => signInWithGoogle().catch(() => null)}>عندي حساب — الدخول واسترجاع بياناتي</button>
         )}
         <div className="steps">{[0, 1, 2].map((i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>

@@ -18,6 +18,8 @@ export interface RemoteRow {
 export interface Remote {
   pull(since: string | null): Promise<RemoteRow[]>
   push(rows: RemoteRow[]): Promise<void>
+  /** يحذف كل نسخ جدول من الخادم لهذا المستخدم */
+  removeTable(tbl: string): Promise<void>
 }
 
 type AnyRow = Record<string, unknown>
@@ -44,7 +46,7 @@ export const SPECS: Spec[] = [
 
 const SPEC = new Map(SPECS.map((s) => [s.name, s]))
 
-export interface SyncMeta { lastPull: string | null; lastSyncAt: string | null; deviceId: string }
+export interface SyncMeta { lastPull: string | null; lastSyncAt: string | null; deviceId: string; photosPending?: boolean }
 export interface SyncReport { pulled: number; pushed: number; conflicts: number; at: string }
 
 export async function getMeta(): Promise<SyncMeta> {
@@ -56,16 +58,45 @@ export async function getMeta(): Promise<SyncMeta> {
 }
 async function setMeta(m: SyncMeta) { await db.settings.put({ key: 'syncMeta', value: m }) }
 
+/** بعد نقل بيانات إلى حساب: يُعاد رفع كل شيء مهما كان تاريخه */
+export async function resetPushCursor() { await setMeta({ ...(await getMeta()), lastSyncAt: null }) }
+
+// كل ما يغيّر حالة المزامنة يمر من هنا بالترتيب، فلا تتداخل عمليتان
+let lock: Promise<unknown> = Promise.resolve()
+export function exclusive<T>(fn: () => Promise<T>): Promise<T> {
+  const p = lock.then(fn)
+  lock = p.catch(() => null)
+  return p
+}
+
+// ---------- صور التقدم: تبقى على الجهاز ما لم يوافق صاحبها على رفعها ----------
+const PHOTOS_KEY = 'syncPhotos'
+export async function photosAllowed(): Promise<boolean> { return (await db.settings.get(PHOTOS_KEY))?.value === true }
+export function allowPhotos(): Promise<void> {
+  return exclusive(async () => {
+    await db.settings.put({ key: PHOTOS_KEY, value: true })
+    await setMeta({ ...(await getMeta()), lastPull: null, photosPending: true })
+  })
+}
+/** إيقاف الرفع يحذف نسخ الصور من الخادم أيضًا (تبقى على الجهاز) */
+export function stopPhotos(remote: Remote): Promise<void> {
+  return exclusive(async () => {
+    await remote.removeTable('photos')
+    await db.settings.put({ key: PHOTOS_KEY, value: false })
+  })
+}
+
 let running: Promise<SyncReport> | null = null
 
 /** مزامنة كاملة (سحب ثم دفع). استدعاءات متزامنة تنتظر نفس العملية. */
 export function syncNow(remote: Remote): Promise<SyncReport> {
-  running ??= run(remote).finally(() => { running = null })
+  running ??= exclusive(() => run(remote)).finally(() => { running = null })
   return running
 }
 
 async function run(remote: Remote): Promise<SyncReport> {
   const meta = await getMeta()
+  const photos = await photosAllowed()
   const startedAt = new Date().toISOString()
   let conflicts = 0
 
@@ -75,6 +106,7 @@ async function run(remote: Remote): Promise<SyncReport> {
   for (const r of incoming) {
     if (r.server_at && (!maxServer || r.server_at > maxServer)) maxServer = r.server_at
     const spec = SPEC.get(r.tbl)
+    if (r.tbl === 'photos' && !photos) continue
     if (!spec) continue // جدول من إصدار أحدث — يُتجاهل بأمان
     const t = spec.table()
     const local = await t.get(r.id)
@@ -96,10 +128,12 @@ async function run(remote: Remote): Promise<SyncReport> {
   // 2) الدفع
   const out: RemoteRow[] = []
   for (const spec of SPECS) {
+    if (spec.name === 'photos' && !photos) continue
+    const all = spec.name === 'photos' && meta.photosPending
     const rows = await spec.table().toArray()
     for (const row of rows) {
       const u = String(row[spec.updated] ?? '')
-      if (meta.lastSyncAt && u <= meta.lastSyncAt) continue
+      if (!all && meta.lastSyncAt && u <= meta.lastSyncAt) continue
       const remoteSame = incoming.find((r) => r.tbl === spec.name && r.id === String(row[spec.key]) && r.updated_at === u)
       if (remoteSame) continue // وصل للتو من الخادم
       out.push({ tbl: spec.name, id: String(row[spec.key]), data: row, updated_at: u || startedAt, deleted_at: spec.deleted ? ((row[spec.deleted] as string | null) ?? null) : null })
@@ -107,7 +141,7 @@ async function run(remote: Remote): Promise<SyncReport> {
   }
   for (let i = 0; i < out.length; i += 200) await remote.push(out.slice(i, i + 200))
 
-  await setMeta({ ...meta, lastPull: maxServer, lastSyncAt: startedAt })
+  await setMeta({ ...meta, lastPull: maxServer, lastSyncAt: startedAt, photosPending: false })
   return { pulled: incoming.length, pushed: out.length, conflicts, at: startedAt }
 }
 
@@ -136,6 +170,7 @@ export class MemoryRemote implements Remote {
   async pull(since: string | null) {
     return [...this.rows.values()].filter((r) => !since || r.server_at! > since).sort((a, b) => a.server_at!.localeCompare(b.server_at!)).map((r) => structuredClone(r))
   }
+  async removeTable(tbl: string) { for (const [k, r] of this.rows) if (r.tbl === tbl) this.rows.delete(k) }
   async push(rows: RemoteRow[]) {
     for (const r of rows) this.rows.set(r.tbl + '/' + r.id, { ...structuredClone(r), server_at: String(++this.clock).padStart(10, '0') })
   }

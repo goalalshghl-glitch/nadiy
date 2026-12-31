@@ -6,7 +6,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import * as repo from './db/repo'
 import Onboarding from './ui/pages/Onboarding'
 import Home from './ui/pages/Home'
-import { useSession } from './auth/supabase'
+import { currentSpace, GUEST } from './auth/space'
+import AccountStart from './ui/pages/AccountStart'
 import { useAutoSync } from './sync/useSync'
 import { applyTheme, initialTheme, type Theme } from './ui/theme'
 
@@ -26,8 +27,8 @@ export default function App() {
   // null = ما زال يُحمَّل، undefined = لا يوجد ملف
   const profile = useLiveQuery(async () => (await repo.getProfile()) ?? undefined, [], null)
   const [theme, setTheme] = useState<Theme>(initialTheme)
-  const { session } = useSession()
-  useAutoSync(!!session)
+  const signedIn = currentSpace() !== GUEST
+  useAutoSync(signedIn)
 
   useEffect(() => {
     applyTheme(theme)
@@ -35,7 +36,7 @@ export default function App() {
   }, [])
 
   if (profile === null) return null
-  if (!profile) return <Onboarding />
+  if (!profile) return signedIn ? <AccountStart /> : <Onboarding />
 
   return (
     <HashRouter>

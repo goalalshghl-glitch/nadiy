@@ -65,7 +65,7 @@ describe('المزامنة بين جهازين', () => {
   })
   it('العمل دون إنترنت: التغييرات تبقى وتُرفع لاحقًا عند نجاح الاتصال', async () => {
     on(devA)
-    const bad = { pull: async () => { throw new Error('offline') }, push: async () => {} }
+    const bad = { pull: async () => { throw new Error('offline') }, push: async () => {}, removeTable: async () => {} }
     await repo.addMeasurement(m('2026-12-18', 80))
     await expect(syncNow(bad)).rejects.toThrow('offline')
     expect(await repo.listMeasurements()).toHaveLength(1)
