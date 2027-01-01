@@ -16,10 +16,10 @@ export default function Train(_props: { profile: Profile }) {
 
   const exercises = useMemo(() => {
     if (!selected) return []
-    const usable = EXERCISE_LIST.filter((e) => !['warmup', 'mobility', 'cardio'].includes(e.pattern))
-    const primary = usable.filter((e) => e.primary.includes(selected))
-    const secondary = usable.filter((e) => !e.primary.includes(selected) && e.secondary.includes(selected))
-    return [...primary, ...secondary]
+    // تمارين العضلة نفسها فقط (الأساسية) — المساعدة عدّها المالك «مالها دخل بها»
+    return EXERCISE_LIST.filter(
+      (e) => !['warmup', 'mobility', 'cardio'].includes(e.pattern) && e.primary.includes(selected),
+    )
   }, [selected])
 
   return (
@@ -50,7 +50,7 @@ export default function Train(_props: { profile: Profile }) {
                 <span className="faint"><span className="num">{exercises.length}</span> تمرين</span>
               </div>
               {exercises.length === 0 && <p className="muted">لا توجد تمارين لهذه العضلة في المكتبة بعد.</p>}
-              {exercises.map((e) => <MuscleExerciseCard key={e.id} e={e} muscle={selected} />)}
+              {exercises.map((e) => <MuscleExerciseCard key={e.id} e={e} />)}
             </>
           )}
         </section>
@@ -59,7 +59,7 @@ export default function Train(_props: { profile: Profile }) {
   )
 }
 
-function MuscleExerciseCard({ e, muscle }: { e: Exercise; muscle: Muscle }) {
+function MuscleExerciseCard({ e }: { e: Exercise }) {
   const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${e.en} proper form`)}`
   return (
     <div className="ex-card">
@@ -69,7 +69,7 @@ function MuscleExerciseCard({ e, muscle }: { e: Exercise; muscle: Muscle }) {
           <span className="name" style={{ display: 'block' }}>{e.ar}</span>
           <span className="sub" dir="ltr" style={{ display: 'block', textAlign: 'right' }}>{e.en}</span>
           <span className="sub" style={{ display: 'block', marginTop: 2 }}>
-            {e.primary.includes(muscle) ? 'أساسية' : 'مساعدة'} · {e.equipment.map((x) => EQUIP_AR[x]).join(' + ')}
+            {e.equipment.map((x) => EQUIP_AR[x]).join(' + ')}
           </span>
         </span>
       </Link>

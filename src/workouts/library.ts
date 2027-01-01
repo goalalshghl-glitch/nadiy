@@ -4,7 +4,7 @@ import type { Equipment, Group, Muscle } from './muscles'
 
 export type Pattern =
   | 'h_push' | 'v_push' | 'h_pull' | 'v_pull' | 'squat' | 'hinge' | 'lunge' | 'calf'
-  | 'chest_iso' | 'lateral' | 'rear_delt' | 'curl' | 'extension' | 'core'
+  | 'chest_iso' | 'lateral' | 'rear_delt' | 'curl' | 'extension' | 'core' | 'shrug' | 'adduction'
   | 'full' | 'cardio' | 'warmup' | 'mobility'
 
 export interface Exercise {
@@ -122,6 +122,16 @@ const LIST: Exercise[] = [
     steps: ['ثبّت قدميك وانحنِ من الورك.', 'ارفع الجذع حتى يستقيم مع الساقين.', 'انزل ببطء.'],
     mistakes: ['تقويس الظهر للخلف أكثر من الاستقامة.'],
     alts: ['rdl'], compound: false }),
+  ex({ id: 'db_shrug', ar: 'شراغ بالدمبلز', en: 'Dumbbell Shrug', group: 'back', pattern: 'shrug', primary: ['traps'], secondary: ['forearms'], level: 1, equipment: ['dumbbell'],
+    desc: 'رفع الكتفين نحو الأذنين لعزل الترابيس العلوي.',
+    steps: ['قف ممسكًا دمبلًا في كل يد بجانب جسمك والذراعان مستقيمتان.', 'ارفع كتفيك نحو أذنيك قدر ما تستطيع دون ثني المرفقين.', 'توقف لحظة في الأعلى ثم أنزل الكتفين ببطء حتى تشعر بتمدد الترابيس.'],
+    mistakes: ['تدوير الكتفين بدل رفعهما وإنزالهما.', 'ثني المرفقين والسحب بالذراعين.', 'تقديم الرأس للأمام.'],
+    alts: ['bb_shrug'] }),
+  ex({ id: 'bb_shrug', ar: 'شراغ بالبار', en: 'Barbell Shrug', group: 'back', pattern: 'shrug', primary: ['traps'], secondary: ['forearms'], level: 1, equipment: ['barbell'],
+    desc: 'نسخة البار من الشراغ، تسمح بأوزان أكبر للترابيس العلوي.',
+    steps: ['قف والبار أمام فخذيك والقبضة بعرض الكتفين والذراعان مستقيمتان.', 'ارفع كتفيك نحو أذنيك دون ثني المرفقين أو ميل الجذع.', 'توقف لحظة في الأعلى ثم أنزل البار ببطء.'],
+    mistakes: ['استخدام الساقين أو الورك لدفع الوزن.', 'تدوير الكتفين.', 'وزن ثقيل يقصّر مدى الحركة.'],
+    alts: ['db_shrug'] }),
 
   // ---------- الكتف ----------
   ex({ id: 'db_ohp', ar: 'ضغط كتف بالدمبلز', en: 'Dumbbell Shoulder Press', group: 'shoulders', pattern: 'v_push', primary: ['front_delts', 'side_delts'], secondary: ['triceps', 'traps'], level: 1, equipment: ['dumbbell'],
@@ -300,6 +310,16 @@ const LIST: Exercise[] = [
     steps: ['قف على أطراف القدمين على حافة.', 'انزل بالكعب لأسفل للتمدد.', 'ارتفع لأعلى نقطة وتوقف لحظة.'],
     mistakes: ['تكرارات سريعة قصيرة المدى.'],
     alts: [] }),
+  ex({ id: 'cable_hip_adduction', ar: 'تقريب الورك بالكيبل', en: 'Cable Hip Adduction', group: 'legs', pattern: 'adduction', primary: ['adductors'], secondary: [], level: 1, equipment: ['cable'],
+    desc: 'عزل عضلات الفخذ الداخلي بسحب الساق نحو خط منتصف الجسم ضد مقاومة الكيبل.',
+    steps: ['ثبّت حزام الكاحل في البكرة السفلية واربطه بساقك البعيدة عن الجهاز.', 'قف جانبًا وامسك الجهاز للتوازن، وابدأ والساق مفتوحة جانبًا قليلًا.', 'اسحب الساق أمام الأخرى نحو الداخل بشد الفخذ الداخلي دون تدوير الحوض.', 'ارجع ببطء حتى تشعر بتمدد الفخذ الداخلي، ثم بدّل الجهة.'],
+    mistakes: ['ميل الجذع أو تدوير الحوض بدل حركة الورك.', 'وزن ثقيل يقصّر مدى الحركة.', 'ثني الركبة كثيرًا.'],
+    alts: ['copenhagen_plank'] }),
+  ex({ id: 'copenhagen_plank', ar: 'بلانك كوبنهاغن', en: 'Copenhagen Plank', group: 'legs', pattern: 'adduction', primary: ['adductors'], secondary: ['obliques', 'abs'], level: 2, equipment: ['bench'], measure: 'time', loaded: false,
+    desc: 'ثبات جانبي يستند فيه أعلى الساق على بنش، يقوّي الفخذ الداخلي والجذع. ابدأ بالركبة على البنش لتسهيله.',
+    steps: ['استلقِ على جانبك وضع ساقك العلوية على بنش (الركبة للمبتدئ، والقدم للمتقدم).', 'ارفع حوضك حتى يستقيم جسمك مستندًا على مرفقك وساقك العلوية.', 'حافظ على الوضع دون هبوط الحوض، ثم بدّل الجهة.'],
+    mistakes: ['هبوط الحوض أو تدوير الجذع.', 'حبس النفس.', 'البدء بالقدم على البنش قبل إتقان نسخة الركبة.'],
+    alts: ['cable_hip_adduction', 'side_plank'] }),
 
   // ---------- البطن ----------
   ex({ id: 'plank', ar: 'البلانك', en: 'Plank', group: 'abs', pattern: 'core', primary: ['abs'], secondary: ['obliques', 'front_delts'], level: 1, equipment: ['bodyweight'], measure: 'time',
