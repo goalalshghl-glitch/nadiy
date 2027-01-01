@@ -1,6 +1,6 @@
 import { googleReady, signInWithGoogle } from '../../auth/supabase'
 import { currentSpace, GUEST } from '../../auth/space'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Dumbbell } from 'lucide-react'
 import { BasicsFields, basicsErrors, GoalFields, goalError, goalTargetOrNull, TrainingFields, type BasicsValue, type GoalValue, type TrainingValue } from '../components/forms'
 import { Field, Note } from '../components/ui'
@@ -14,6 +14,28 @@ export default function Onboarding() {
   const [training, setTraining] = useState<TrainingValue>({ experience: 'beginner', trainingDays: 3, activity: 'moderate', gymType: 'full_gym', equipment: [] })
   const [goal, setGoal] = useState<GoalValue>({ type: null, target: '', note: '' })
   const [busy, setBusy] = useState(false)
+  const [googleBusy, setGoogleBusy] = useState(false)
+  const [googleError, setGoogleError] = useState<string | null>(null)
+
+  // الرجوع من صفحة Google بزر الرجوع قد يعيد الصفحة من ذاكرة المتصفح بحالتها،
+  // فيبقى الزر معطّلًا على «نفتح Google…» — نعيده لحالته عند كل ظهور للصفحة.
+  useEffect(() => {
+    const reset = () => setGoogleBusy(false)
+    window.addEventListener('pageshow', reset)
+    return () => window.removeEventListener('pageshow', reset)
+  }, [])
+
+  async function google() {
+    if (googleBusy) return
+    setGoogleBusy(true)
+    setGoogleError(null)
+    try {
+      await signInWithGoogle() // نجاحها يعني أن المتصفح في طريقه إلى Google، فلا نعيد تفعيل الزر
+    } catch {
+      setGoogleBusy(false)
+      setGoogleError('ما قدرنا نفتح Google. تأكد من اتصالك وحاول مرة ثانية.')
+    }
+  }
 
   const err0 = [...basicsErrors(basics), weight ? validateWeight(Number(weight)) : 'أدخل وزنك الحالي'].filter(Boolean) as string[]
   const err2 = step === 2 ? goalError(goal, basics.birthDate) : null
@@ -41,7 +63,10 @@ export default function Onboarding() {
           <div className="tagline">Your Body. Your Plan. Your Progress.</div>
         </div>
         {googleReady && currentSpace() === GUEST && step === 0 && (
-          <button type="button" className="btn btn-ghost btn-sm" style={{ alignSelf: 'flex-start' }} onClick={() => signInWithGoogle().catch(() => null)}>عندي حساب — الدخول واسترجاع بياناتي</button>
+          <>
+            <button type="button" className="btn btn-ghost btn-sm" style={{ alignSelf: 'flex-start' }} disabled={googleBusy} aria-busy={googleBusy} onClick={google}>{googleBusy ? 'نفتح Google…' : 'عندي حساب — الدخول واسترجاع بياناتي'}</button>
+            {googleError && <Note kind="danger">{googleError}</Note>}
+          </>
         )}
         <div className="steps">{[0, 1, 2].map((i) => <i key={i} className={i <= step ? 'on' : ''} />)}</div>
         <h1 className="page-title">{['خلنا نتعرف عليك', 'تدريبك ونشاطك', 'وش هدفك؟'][step]}</h1>
