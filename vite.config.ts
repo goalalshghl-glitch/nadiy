@@ -20,8 +20,12 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'icon-192.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2}'] },
+      includeAssets: ['icon.svg', 'icon-192.png', 'nadiy-character.glb', 'LICENSE-character.txt'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,glb,txt}'],
+        // ملف الشخصية ~14MB؛ يدخل كاش PWA ليعمل العرض دون إنترنت
+        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
+      },
       manifest: {
         name: 'ناديي NADIY',
         short_name: 'ناديي',

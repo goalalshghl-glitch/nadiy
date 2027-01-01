@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EXERCISE_LIST, alternativesFor, canDo, searchExercises } from './library'
 import { GROUP_AR, MUSCLE_AR, availableEquipment } from './muscles'
 import { REFERENCES } from '../references/references'
-import { DEMO_KEYS, demoFor } from './demos'
+import { GLB_DEMO_EXERCISE_IDS, glbDemoFor } from './glbDemos'
 
 describe('مكتبة التمارين', () => {
   it('المعرفات فريدة والبيانات كاملة', () => {
@@ -49,16 +49,14 @@ describe('مكتبة التمارين', () => {
     expect(alts.map((a) => a.id)).toContain('pushup')
     expect(alts.every((a) => canDo(a, av))).toBe(true)
   })
-  it('كل تمرين له عرض حركة أصلي داخل التطبيق', () => {
-    const used = new Set<string>()
-    for (const e of EXERCISE_LIST) {
-      const demo = demoFor(e)
-      expect(demo.frames.length, e.id).toBeGreaterThanOrEqual(2)
-      used.add(demo.key)
-    }
-    // حركات مميزة كثيرة، لا عرض واحد عام للكل
-    expect(used.size).toBeGreaterThanOrEqual(40)
-    expect(DEMO_KEYS.length).toBeGreaterThanOrEqual(40)
+  it('عروض GLB مربوطة بتمارين مطابقة فقط، والباقي بلا عرض مضلل', () => {
+    const ids = new Set(EXERCISE_LIST.map((e) => e.id))
+    for (const id of GLB_DEMO_EXERCISE_IDS) expect(ids, id).toContain(id)
+    expect(GLB_DEMO_EXERCISE_IDS.length).toBe(8)
+    expect(glbDemoFor('bw_squat')?.clip).toBe('squat')
+    // سكوات بالبار ليس سكوات بوزن الجسم، فلا عرض له
+    expect(glbDemoFor('bb_squat')).toBeNull()
+    expect(glbDemoFor('bb_bench')).toBeNull()
   })
   it('لا يوتيوب ولا إطارات خارجية في الكود', () => {
     const files = import.meta.glob('/src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
