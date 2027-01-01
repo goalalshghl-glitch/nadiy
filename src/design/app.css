@@ -301,9 +301,7 @@ details.explain[open] summary { margin-bottom: var(--s2); }
 
 /* ---------- خريطة العضلات على صورة الجسم ---------- */
 .train-layout { display: flex; flex-direction: column; gap: var(--s4); }
-@media (min-width: 900px) {
-  .train-layout { display: grid; grid-template-columns: 400px minmax(0, 1fr); align-items: start; }
-}
+
 .body-map { position: relative; width: min(100%, 420px); margin-inline: auto; }
 .body-map img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .body-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -318,3 +316,14 @@ details.explain[open] summary { margin-bottom: var(--s2); }
 }
 .body-map-toggle svg { width: 16px; height: 16px; flex: none; }
 .ex-card a.btn { text-decoration: none; white-space: nowrap; padding: 0 12px; }
+.train-list { scroll-margin-top: var(--s4); }
+.train-jump {
+  position: fixed; z-index: 20; inset-inline: 0; margin-inline: auto; width: max-content;
+  bottom: calc(var(--nav-h) + 28px + env(safe-area-inset-bottom)); box-shadow: var(--shadow);
+}
+@media (min-width: 900px) {
+  .app:has(.train-layout) { max-width: 980px; }
+  .body-map { position: sticky; top: var(--s4); max-width: calc((100vh - var(--nav-h) - 60px) * 400 / 1024); min-width: 260px; }
+  .train-jump { display: none !important; }
+  .train-layout { display: grid; grid-template-columns: 400px minmax(0, 1fr); align-items: start; }
+}

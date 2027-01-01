@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, History, Play } from 'lucide-react'
+import { ArrowDown, BookOpen, History, Play } from 'lucide-react'
 import type { Profile } from '../../../db/db'
 import { EXERCISE_LIST, type Exercise } from '../../../workouts/library'
 import { EQUIP_AR, MUSCLE_AR, type Muscle } from '../../../workouts/muscles'
@@ -13,6 +13,17 @@ import MuscleMap from '../../components/MuscleMap'
 export default function Train(_props: { profile: Profile }) {
   const [view, setView] = useState<BodyView>('front')
   const [selected, setSelected] = useState<Muscle | null>(null)
+
+  const listRef = useRef<HTMLElement>(null)
+  const [listSeen, setListSeen] = useState(false)
+
+  // في الجوال القائمة تحت الجسم: زر يوصلك لها، ويختفي إذا صارت ظاهرة
+  useEffect(() => {
+    if (!listRef.current || typeof IntersectionObserver === 'undefined') return
+    const o = new IntersectionObserver(([e]) => setListSeen(e.isIntersecting), { rootMargin: '0px 0px -180px 0px' })
+    o.observe(listRef.current)
+    return () => o.disconnect()
+  }, [])
 
   const exercises = useMemo(() => {
     if (!selected) return []
@@ -40,7 +51,7 @@ export default function Train(_props: { profile: Profile }) {
           onSelect={setSelected}
         />
 
-        <section className="stack" aria-live="polite">
+        <section ref={listRef} className="stack train-list" aria-live="polite">
           {!selected ? (
             <p className="muted" style={{ textAlign: 'center' }}>اضغط عضلة على الجسم وتطلع لك تمارينها وفيديوهات الأداء.</p>
           ) : (
@@ -55,6 +66,11 @@ export default function Train(_props: { profile: Profile }) {
           )}
         </section>
       </div>
+      {selected && !listSeen && (
+        <button type="button" className="btn btn-primary btn-sm train-jump" onClick={() => listRef.current?.scrollIntoView({ behavior: 'smooth' })}>
+          {MUSCLE_AR[selected]}: شوف التمارين ({exercises.length}) <ArrowDown size={16} />
+        </button>
+      )}
     </div>
   )
 }
