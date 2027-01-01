@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Apple, Sparkles as Spark, CalendarCheck, Dumbbell, Play, Settings as SettingsIcon, Plus, Scale, Sparkles, Target, TrendingDown, TrendingUp } from 'lucide-react'
+import { Apple, Sparkles as Spark, CalendarCheck, Settings as SettingsIcon, Plus, Scale, Sparkles, Target, TrendingDown, TrendingUp } from 'lucide-react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import type { Goal, Measurement, Profile } from '../../db/db'
 import * as repo from '../../db/repo'
 import * as tr from '../../db/training'
-import { getExercise } from '../../workouts/library'
 import * as nu from '../../db/nutrition'
 import * as pr from '../../db/progress'
 import { usePlan, MACRO_COLORS } from './nutrition/hooks'
@@ -40,15 +39,6 @@ export default function Home({ profile }: { profile: Profile }) {
   const com = useLiveQuery(() => pr.commitmentNow(profile), [profile])
   const lastSession = useLiveQuery(async () => (await tr.doneSessions())[0], [])
   const eaten = useLiveQuery(async () => nu.totals(await nu.dayLogs(repo.today())), [], { kcal: 0, p: 0, c: 0, f: 0 })
-  const today = useLiveQuery(async () => {
-    const active = await tr.activeSession()
-    if (active) return { name: active.dayName, active: true, items: active.items.map((i) => i.exerciseId), done: 0 }
-    const plan = await tr.activePlan()
-    if (!plan) return null
-    const key = await tr.nextDayKey(plan)
-    const d = plan.days.find((x) => x.key === key)!
-    return { name: d.name, active: false, items: d.items.map((i) => i.exerciseId), done: (await tr.doneSessions()).length }
-  }, [], null)
 
   const last = ms[0]
   const prev = ms[1]
@@ -87,17 +77,6 @@ export default function Home({ profile }: { profile: Profile }) {
           </Ring>
         )}
       </section>
-
-      {/* تمرين اليوم */}
-      <Link to={today?.active ? '/train/session' : '/train'} className="card row between" style={{ textDecoration: 'none', color: 'inherit' }}>
-        <div className="stack" style={{ gap: 2, minWidth: 0 }}>
-          <div className="card-label row" style={{ gap: 6 }}><Dumbbell size={16} /> {today?.active ? 'جلسة جارية' : 'تمرين اليوم'}</div>
-          <div className="mid">{today ? today.name : 'جهّز جدولك'}</div>
-          {today && <div className="faint" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{today.items.map(getExercise).filter((e) => !['warmup', 'mobility'].includes(e.pattern)).map((e) => e.ar).join(' · ')}</div>}
-          {today && !today.active && <div className="faint">جلسات منجزة: <span className="num">{today.done}</span></div>}
-        </div>
-        <span className="icon-btn" style={{ background: 'var(--accent)', color: 'var(--accent-ink)', flex: 'none' }}><Play size={18} /></span>
-      </Link>
 
       {/* الالتزام */}
       {com && (
