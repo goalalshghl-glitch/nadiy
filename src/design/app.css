@@ -298,3 +298,24 @@ details.explain[open] summary { margin-bottom: var(--s2); }
 
 .date3 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: var(--s2); }
 .date3 .input { text-align: center; direction: ltr; }
+
+/* ---------- خريطة العضلات على صورة الجسم ---------- */
+.train-layout { display: flex; flex-direction: column; gap: var(--s4); }
+@media (min-width: 900px) {
+  .train-layout { display: grid; grid-template-columns: 400px minmax(0, 1fr); align-items: start; }
+}
+.body-map { position: relative; width: min(100%, 420px); margin-inline: auto; }
+.body-map img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.body-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.muscle-poly { fill: transparent; stroke: transparent; stroke-width: 2; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.muscle-poly:hover, .muscle-poly:focus-visible { fill: rgba(230, 30, 30, 0.18); }
+.muscle-poly.selected { fill: rgba(230, 30, 30, 0.55); stroke: rgba(200, 20, 20, 0.9); }
+.body-map-toggle {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 38px; padding: 0 14px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--text);
+  font-size: var(--fs-sm); font-weight: 600; box-shadow: var(--shadow);
+}
+.body-map-toggle svg { width: 16px; height: 16px; flex: none; }
+.ex-card a.btn { text-decoration: none; white-space: nowrap; padding: 0 12px; }
