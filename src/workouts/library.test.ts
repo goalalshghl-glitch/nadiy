@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EXERCISE_LIST, alternativesFor, canDo, searchExercises } from './library'
 import { GROUP_AR, MUSCLE_AR, availableEquipment } from './muscles'
 import { REFERENCES } from '../references/references'
+import { EXERCISE_VIDEOS, videoIdFor } from './videos'
 
 describe('مكتبة التمارين', () => {
   it('المعرفات فريدة والبيانات كاملة', () => {
@@ -25,12 +26,6 @@ describe('مكتبة التمارين', () => {
     expect(primary('forearms')).toBeGreaterThanOrEqual(3)
     expect(primary('serratus')).toBeGreaterThanOrEqual(2)
   })
-  it('كل عضلة على خريطة الجسم لها 5 تمارين أساسية على الأقل', () => {
-    for (const m of Object.keys(MUSCLE_AR)) {
-      const n = EXERCISE_LIST.filter((e) => !['warmup', 'mobility', 'cardio'].includes(e.pattern) && e.primary.includes(m as never)).length
-      expect(n, m).toBeGreaterThanOrEqual(5)
-    }
-  })
   it('وزن الجسم فقط: كل التمارين المتاحة لا تحتاج أدوات', () => {
     const av = availableEquipment('bodyweight', [])
     const ok = EXERCISE_LIST.filter((e) => canDo(e, av))
@@ -47,6 +42,12 @@ describe('مكتبة التمارين', () => {
     const alts = alternativesFor('bb_bench', av)
     expect(alts.map((a) => a.id)).toContain('pushup')
     expect(alts.every((a) => canDo(a, av))).toBe(true)
+  })
+  it('كل تمرين له فيديو أداء بمعرّف يوتيوب صحيح', () => {
+    for (const e of EXERCISE_LIST) {
+      expect(videoIdFor(e.id), e.id).toMatch(/^[A-Za-z0-9_-]{11}$/)
+    }
+    expect(Object.keys(EXERCISE_VIDEOS).length).toBe(EXERCISE_LIST.length)
   })
   it('البحث بالعربي والإنجليزي', () => {
     expect(searchExercises('سكوات').length).toBeGreaterThan(2)

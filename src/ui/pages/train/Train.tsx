@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, History, Play } from 'lucide-react'
+import { BookOpen, History } from 'lucide-react'
 import type { Profile } from '../../../db/db'
 import { EXERCISE_LIST, type Exercise } from '../../../workouts/library'
 import { EQUIP_AR, MUSCLE_AR, type Muscle } from '../../../workouts/muscles'
 import BodyMap, { type BodyView } from '../../components/BodyMap'
 import MuscleMap from '../../components/MuscleMap'
+import ExerciseVideo from '../../components/ExerciseVideo'
 
 // بطلب المالك (2027-01-01): صفحة التمارين صارت خريطة عضلات على صورة الجسم فقط؛
 // أُزيلت من الواجهة بطاقة التمرين التالي وجدول أيام «جسم كامل» والمجموعات الأسبوعية.
@@ -60,7 +61,6 @@ export default function Train(_props: { profile: Profile }) {
 }
 
 function MuscleExerciseCard({ e }: { e: Exercise }) {
-  const videoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${e.en} proper form`)}`
   return (
     <div className="ex-card">
       <Link to={`/train/ex/${e.id}`} className="row grow" style={{ gap: 12, textDecoration: 'none', color: 'inherit', minWidth: 0 }}>
@@ -73,16 +73,7 @@ function MuscleExerciseCard({ e }: { e: Exercise }) {
           </span>
         </span>
       </Link>
-      <a
-        href={videoUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="btn btn-ghost btn-sm"
-        aria-label={`فيديو طريقة أداء ${e.ar}`}
-        style={{ flex: 'none' }}
-      >
-        <Play size={16} /> فيديو الأداء
-      </a>
+      <ExerciseVideo e={e} />
     </div>
   )
 }

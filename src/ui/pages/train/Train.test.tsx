@@ -37,9 +37,12 @@ describe('صفحة التمارين: خريطة العضلات', () => {
     expect(mask).toBeTruthy()
     expect(mask.src).toContain('data:image/png;base64,')
     expect(screen.getByText(/تمارين الصدر/)).toBeTruthy()
-    const video = screen.getAllByRole('link', { name: /فيديو طريقة أداء/ })[0] as HTMLAnchorElement
-    expect(video.href).toContain('youtube.com/results?search_query=')
-    expect(decodeURIComponent(video.href)).toContain('proper form')
+    const video = screen.getAllByRole('button', { name: /فيديو طريقة أداء/ })[0]
+    fireEvent.click(video)
+    const frame = document.querySelector('iframe') as HTMLIFrameElement
+    expect(frame).toBeTruthy()
+    expect(frame.src).toContain('youtube-nocookie.com/embed/')
+    expect(frame.src).not.toContain('results?search_query')
   })
 
   it('ضغط عضلة يعرض تمارينها الأساسية فقط دون المساعدة', () => {
