@@ -41,4 +41,27 @@ describe('صفحة التمارين: خريطة العضلات', () => {
     expect(video.href).toContain('youtube.com/results?search_query=')
     expect(decodeURIComponent(video.href)).toContain('proper form')
   })
+
+  it('ضغط عضلة يعرض تمارينها الأساسية فقط دون المساعدة', () => {
+    renderTrain()
+    fireEvent.click(screen.getByRole('button', { name: 'اعرض الجسم الخلفي' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'الترايسبس' })[0])
+    expect(screen.getByText(/تمارين الترايسبس/)).toBeTruthy()
+    expect(screen.getByText('ترايسبس كيبل')).toBeTruthy()
+    // بنش بريس والضغط الترايسبس فيهما مساعدة فقط، فلا يظهران
+    expect(screen.queryByText('بنش بريس بالبار')).toBeNull()
+    expect(screen.queryByText('الضغط')).toBeNull()
+    expect(screen.queryByText(/مساعدة/)).toBeNull()
+  })
+
+  it('الترابيس والفخذ الداخلي لهما تمارين أساسية', () => {
+    renderTrain()
+    fireEvent.click(screen.getAllByRole('button', { name: 'الفخذ الداخلي' })[0])
+    expect(screen.getByText('تقريب الورك بالكيبل')).toBeTruthy()
+    expect(screen.getByText('بلانك كوبنهاغن')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'اعرض الجسم الخلفي' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'الترابيس' })[0])
+    expect(screen.getByText('شراغ بالدمبلز')).toBeTruthy()
+    expect(screen.getByText('شراغ بالبار')).toBeTruthy()
+  })
 })
