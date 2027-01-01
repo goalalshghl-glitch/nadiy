@@ -1,7 +1,6 @@
 import { googleReady, signInWithGoogle } from '../../auth/supabase'
 import { currentSpace, GUEST } from '../../auth/space'
 import { useEffect, useState } from 'react'
-import { Dumbbell } from 'lucide-react'
 import { BasicsFields, basicsErrors, GoalFields, goalError, goalTargetOrNull, TrainingFields, type BasicsValue, type GoalValue, type TrainingValue } from '../components/forms'
 import { Field, Note } from '../components/ui'
 import { validateWeight } from '../../engine/body'
@@ -59,7 +58,7 @@ export default function Onboarding() {
     <div className="app">
       <div className="page">
         <div className="hero stack">
-          <div className="brand"><span className="brand-mark"><Dumbbell size={20} /></span>ناديي <span className="faint" style={{ fontWeight: 600 }}>NADIY</span></div>
+          <div className="brand"><img className="brand-mark" src="icon-192.png" alt="شعار ناديي" />ناديي <span className="faint" style={{ fontWeight: 600 }}>NADIY</span></div>
           <div className="tagline">Your Body. Your Plan. Your Progress.</div>
         </div>
         {googleReady && currentSpace() === GUEST && step === 0 && (

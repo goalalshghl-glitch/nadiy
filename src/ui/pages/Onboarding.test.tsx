@@ -16,6 +16,13 @@ const button = () => screen.getByRole('button', { name: /عندي حساب|نف�
 beforeEach(() => { signInWithGoogle.mockReset() })
 afterEach(cleanup)
 
+describe('شعار ناديي في الترحيب', () => {
+  it('يظهر شعار ناديي نفسه بدل أيقونة الدمبل', () => {
+    render(<Onboarding />)
+    expect((screen.getByAltText('شعار ناديي') as HTMLImageElement).getAttribute('src')).toBe('icon-192.png')
+  })
+})
+
 describe('زر الدخول بـGoogle في الترحيب', () => {
   it('يُعطَّل فور الضغط ويعرض «نفتح Google…» فلا تبدأ محاولة ثانية', () => {
     signInWithGoogle.mockReturnValue(new Promise(() => {})) // المتصفح في طريقه إلى Google
