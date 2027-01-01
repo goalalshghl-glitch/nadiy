@@ -8,7 +8,7 @@ import { EXERCISES, alternativesFor } from '../../../workouts/library'
 import { EQUIP_AR, GROUP_AR, MUSCLE_AR, availableEquipment } from '../../../workouts/muscles'
 import { getReference } from '../../../references/references'
 import MuscleMap from '../../components/MuscleMap'
-import ExerciseVideo from '../../components/ExerciseVideo'
+import ExerciseDemo from '../../components/ExerciseDemo'
 import { fmtDate } from '../../labels'
 import { BackHeader, ExCard, fmtRest, fmtTarget, usePlanInput } from './common'
 
@@ -36,7 +36,7 @@ export default function ExerciseDetail({ profile }: { profile: Profile }) {
           <span className="chip">{LEVEL[e.level]}</span>
           {e.equipment.map((q) => <span key={q} className="chip">{EQUIP_AR[q]}</span>)}
         </div>
-        <ExerciseVideo e={e} block />
+        <ExerciseDemo e={e} block />
       </section>
 
       <section className="card stack" style={{ gap: 6 }}>
@@ -83,7 +83,7 @@ export default function ExerciseDetail({ profile }: { profile: Profile }) {
         <div className="stack" style={{ gap: 8 }}>{alts.slice(0, 4).map((a) => <ExCard key={a.id} e={a} to={`/train/ex/${a.id}`} />)}</div>
       </>}
 
-      <p className="faint">الرسم التوضيحي أصلي ويُظهر العضلات المستهدفة، وفيديو الأداء يُعرض مضمّنًا من يوتيوب.</p>
+      <p className="faint">الرسم التوضيحي أصلي ويُظهر العضلات المستهدفة، وعرض الحركة أصلي من ناديي ويعمل دون إنترنت.</p>
     </div>
   )
 }

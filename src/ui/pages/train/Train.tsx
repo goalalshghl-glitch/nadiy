@@ -6,7 +6,7 @@ import { EXERCISE_LIST, type Exercise } from '../../../workouts/library'
 import { EQUIP_AR, MUSCLE_AR, type Muscle } from '../../../workouts/muscles'
 import BodyMap, { type BodyView } from '../../components/BodyMap'
 import MuscleMap from '../../components/MuscleMap'
-import ExerciseVideo from '../../components/ExerciseVideo'
+import ExerciseDemo from '../../components/ExerciseDemo'
 
 // بطلب المالك (2027-01-01): صفحة التمارين صارت خريطة عضلات على صورة الجسم فقط؛
 // أُزيلت من الواجهة بطاقة التمرين التالي وجدول أيام «جسم كامل» والمجموعات الأسبوعية.
@@ -89,7 +89,7 @@ function MuscleExerciseCard({ e }: { e: Exercise }) {
           </span>
         </span>
       </Link>
-      <ExerciseVideo e={e} />
+      <ExerciseDemo e={e} />
     </div>
   )
 }

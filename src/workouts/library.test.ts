@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EXERCISE_LIST, alternativesFor, canDo, searchExercises } from './library'
 import { GROUP_AR, MUSCLE_AR, availableEquipment } from './muscles'
 import { REFERENCES } from '../references/references'
-import { EXERCISE_VIDEOS, videoIdFor } from './videos'
+import { DEMO_KEYS, demoFor } from './demos'
 
 describe('مكتبة التمارين', () => {
   it('المعرفات فريدة والبيانات كاملة', () => {
@@ -49,11 +49,23 @@ describe('مكتبة التمارين', () => {
     expect(alts.map((a) => a.id)).toContain('pushup')
     expect(alts.every((a) => canDo(a, av))).toBe(true)
   })
-  it('كل تمرين له فيديو أداء بمعرّف يوتيوب صحيح', () => {
+  it('كل تمرين له عرض حركة أصلي داخل التطبيق', () => {
+    const used = new Set<string>()
     for (const e of EXERCISE_LIST) {
-      expect(videoIdFor(e.id), e.id).toMatch(/^[A-Za-z0-9_-]{11}$/)
+      const demo = demoFor(e)
+      expect(demo.frames.length, e.id).toBeGreaterThanOrEqual(2)
+      used.add(demo.key)
     }
-    expect(Object.keys(EXERCISE_VIDEOS).length).toBe(EXERCISE_LIST.length)
+    // حركات مميزة كثيرة، لا عرض واحد عام للكل
+    expect(used.size).toBeGreaterThanOrEqual(40)
+    expect(DEMO_KEYS.length).toBeGreaterThanOrEqual(40)
+  })
+  it('لا يوتيوب ولا إطارات خارجية في الكود', () => {
+    const files = import.meta.glob('/src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+    for (const [f, src] of Object.entries(files)) {
+      if (f.includes('.test.')) continue
+      expect(src, f).not.toMatch(/youtube|youtu\.be|<iframe/i)
+    }
   })
   it('البحث بالعربي والإنجليزي', () => {
     expect(searchExercises('سكوات').length).toBeGreaterThan(2)
