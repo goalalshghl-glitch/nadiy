@@ -19,6 +19,12 @@ describe('مكتبة التمارين', () => {
   it('كل مجموعة عضلية فيها 3 تمارين على الأقل', () => {
     for (const g of Object.keys(GROUP_AR)) expect(EXERCISE_LIST.filter((e) => e.group === g).length, g).toBeGreaterThanOrEqual(3)
   })
+  it('الخواصر والساعد والمنشارية لها تمارين أساسية كافية', () => {
+    const primary = (m: string) => EXERCISE_LIST.filter((e) => e.primary.includes(m as never)).length
+    expect(primary('obliques')).toBeGreaterThanOrEqual(4)
+    expect(primary('forearms')).toBeGreaterThanOrEqual(3)
+    expect(primary('serratus')).toBeGreaterThanOrEqual(2)
+  })
   it('وزن الجسم فقط: كل التمارين المتاحة لا تحتاج أدوات', () => {
     const av = availableEquipment('bodyweight', [])
     const ok = EXERCISE_LIST.filter((e) => canDo(e, av))

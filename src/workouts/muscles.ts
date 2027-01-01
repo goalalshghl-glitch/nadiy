@@ -4,7 +4,7 @@ export type Muscle =
   | 'chest' | 'front_delts' | 'side_delts' | 'rear_delts' | 'traps'
   | 'lats' | 'upper_back' | 'lower_back'
   | 'biceps' | 'triceps' | 'forearms'
-  | 'abs' | 'obliques'
+  | 'abs' | 'obliques' | 'serratus'
   | 'glutes' | 'quads' | 'hamstrings' | 'adductors' | 'calves'
 
 export const MUSCLE_AR: Record<Muscle, string> = {
@@ -21,6 +21,7 @@ export const MUSCLE_AR: Record<Muscle, string> = {
   forearms: 'الساعد',
   abs: 'البطن',
   obliques: 'الخواصر',
+  serratus: 'المنشارية',
   glutes: 'الألوية',
   quads: 'الفخذ الأمامي',
   hamstrings: 'الفخذ الخلفي',
