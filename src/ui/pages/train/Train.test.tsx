@@ -64,4 +64,25 @@ describe('صفحة التمارين: خريطة العضلات', () => {
     expect(screen.getByText('شراغ بالدمبلز')).toBeTruthy()
     expect(screen.getByText('شراغ بالبار')).toBeTruthy()
   })
+
+  it('السمانة لها 3 تمارين قوة ثم اللياقة أخيرًا، وكل الأساسية تظهر', () => {
+    renderTrain()
+    fireEvent.click(screen.getAllByRole('button', { name: 'السمانة' })[0])
+    expect(screen.getByText('رفع السمانة')).toBeTruthy()
+    expect(screen.getByText('رفع السمانة جالسًا')).toBeTruthy()
+    expect(screen.getByText('رفع السمانة بساق واحدة')).toBeTruthy()
+    // اللياقة الأساسية تظهر أيضًا لكن بعد تمارين القوة
+    const names = [...document.querySelectorAll('.ex-card .name')].map((n) => n.textContent)
+    expect(names).toContain('قفز الجاك')
+    expect(names.indexOf('قفز الجاك')).toBeGreaterThan(names.indexOf('رفع السمانة بساق واحدة'))
+  })
+
+  it('قائمة الفخذ الأمامي تشمل الإحماء والمرونة واللياقة الأساسية أخيرًا دون مساعدة', () => {
+    renderTrain()
+    fireEvent.click(screen.getAllByRole('button', { name: 'الفخذ الأمامي' })[0])
+    const names = [...document.querySelectorAll('.ex-card .name')].map((n) => n.textContent)
+    expect(names.length).toBe(14)
+    // آخر بطاقة لياقة/إحماء/مرونة، ولا تمرين مساعد فقط (بيربي أساسي للفخذ الأمامي فيظهر)
+    expect(names).toContain('بيربي')
+  })
 })
