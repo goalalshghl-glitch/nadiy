@@ -33,6 +33,9 @@ describe('صفحة التمارين: خريطة العضلات', () => {
     fireEvent.click(chest)
     expect(chest.getAttribute('aria-pressed')).toBe('true')
     expect(chest.classList.contains('selected')).toBe(true)
+    const mask = document.querySelector('img.muscle-mask') as HTMLImageElement
+    expect(mask).toBeTruthy()
+    expect(mask.src).toContain('data:image/png;base64,')
     expect(screen.getByText(/تمارين الصدر/)).toBeTruthy()
     const video = screen.getAllByRole('link', { name: /فيديو طريقة أداء/ })[0] as HTMLAnchorElement
     expect(video.href).toContain('youtube.com/results?search_query=')
