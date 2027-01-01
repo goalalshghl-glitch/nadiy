@@ -4,7 +4,7 @@ import { BACK_PATHS, FRONT_PATHS } from './bodyPaths'
 import type { Muscle } from '../../workouts/muscles'
 
 // منطقة الضغط لازم تطابق التظليل الأحمر: تضغط مكانًا فيتلوّن المكان نفسه.
-const TOL = 14
+const TOL = 8
 for (const [name, masks, paths] of [['أمامي', FRONT_MASKS, FRONT_PATHS], ['خلفي', BACK_MASKS, BACK_PATHS]] as const) {
   describe(`مناطق الضغط تطابق التظليل: ${name}`, () => {
     it('نفس العضلات في الاثنين', () => expect(Object.keys(paths).sort()).toEqual(Object.keys(masks).sort()))
