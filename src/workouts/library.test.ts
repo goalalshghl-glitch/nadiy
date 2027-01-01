@@ -26,6 +26,12 @@ describe('مكتبة التمارين', () => {
     expect(primary('forearms')).toBeGreaterThanOrEqual(3)
     expect(primary('serratus')).toBeGreaterThanOrEqual(2)
   })
+  it('كل عضلة على خريطة الجسم لها 5 تمارين أساسية على الأقل', () => {
+    for (const m of Object.keys(MUSCLE_AR)) {
+      const n = EXERCISE_LIST.filter((e) => !['warmup', 'mobility', 'cardio'].includes(e.pattern) && e.primary.includes(m as never)).length
+      expect(n, m).toBeGreaterThanOrEqual(5)
+    }
+  })
   it('وزن الجسم فقط: كل التمارين المتاحة لا تحتاج أدوات', () => {
     const av = availableEquipment('bodyweight', [])
     const ok = EXERCISE_LIST.filter((e) => canDo(e, av))

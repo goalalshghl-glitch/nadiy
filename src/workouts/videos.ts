@@ -86,6 +86,30 @@ export const EXERCISE_VIDEOS: Record<string, string> = {
   hip_flexor_stretch: 'ktgtEWGhFd8', // How to PROPERLY Perform the Kneeling Hip Flexor Stretch With
   chest_doorway_stretch: 'B9uY01NoqBg', // Doorway Stretch
   child_pose: 'kH12QrSGedM', // Child Pose
+  scap_pushup: 'NKekqeudgWs', // Scap Push ups
+  forearm_wall_slide: 'Axw6kLy08Cg', // Forearm wall slides - HD - Proper form
+  band_serratus_punch: 'NkTWEsXgDlY', // Standing Serratus Punches with Band
+  cable_shrug: 'JxaV9n9l2Y8', // Cable Shrug - The Proper Lift - BPI Sports
+  incline_db_shrug: 'J4wEVDwZsoE', // Incline Dumbbell Shrug
+  prone_y_raise: 'YpE7HmoJ2wY', // How to do a Prone Y Raise
+  farmers_carry: '1uOs1hP3u4A', // How To Do The Farmers Walk Exercise PROPERLY
+  superman: 'eKB5rv5c7FQ', // Core Exercise: Superman
+  bird_dog: 'QABW99qPiNM', // Bird Dog Exercise | Improve Your Core and Balance
+  good_morning: 'sAAn3y-qxP4', // Good Mornings Tutorial - Proper Form and Technique
+  reverse_pec_deck: '-TKqxK7-ehc', // How to PROPERLY Reverse Pec Deck Fly
+  cable_rear_fly: 'FeERX9UwspY', // How To PROPERLY Do Rear Delt Cable Flys
+  prone_t_raise: 'i-jEU2pBdzM', // Prone T Raise
+  dead_hang: 'dOCQjaasbGs', // Dead Hang | Proper Form Tutorial
+  reverse_curl: 'ZG2n5IcYIcY', // How To: Reverse Barbell Curl
+  db_calf_raise: 'hPA98_r-6e4', // Standing DB Calf Raises (Exercise Library)
+  bb_calf_raise: '3UWi44yN-wM', // How To: Standing Barbell Calf Raise
+  leg_press_calf: '-pktcXXJo7A', // How to PROPERLY Calf Raise on The Leg Press Machine
+  machine_hip_adduction: 'fwpMYCWdUNY', // How to PROPERLY Use The Adductor Machine
+  side_lying_adduction: 'lhwT35sshrI', // Side Lying Hip Adduction
+  band_hip_adduction: '7eymv69GtzE', // Banded Hip Adduction
+  cossack_squat: 'MJvazUpmdZU', // Cossack Squat | Hip Mobilization Exercise
+  bicycle_crunch: 'Or3BkGOTt8Y', // Strengthening the core: Bicycle Crunch
+  heel_touches: 'i-BBrCVNT9A', // How to Do: HEEL TOUCH
 }
 
 export const videoIdFor = (exerciseId: string): string | undefined => EXERCISE_VIDEOS[exerciseId]
