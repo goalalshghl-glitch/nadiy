@@ -309,7 +309,7 @@ details.explain[open] summary { margin-bottom: var(--s2); }
 .body-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .muscle-poly { fill: transparent; stroke: transparent; stroke-width: 2; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .muscle-poly:hover, .muscle-poly:focus-visible { fill: rgba(230, 30, 30, 0.18); }
-.muscle-poly.selected { fill: rgba(230, 30, 30, 0.55); stroke: rgba(200, 20, 20, 0.9); }
+.muscle-poly.selected { fill: rgba(230, 30, 30, 0.55); stroke: rgba(200, 20, 20, 0.9); stroke-width: 1.2; }
 .body-map-toggle {
   position: absolute; top: 8px; left: 8px; z-index: 2;
   display: inline-flex; align-items: center; gap: 6px;
