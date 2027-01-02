@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { Play } from 'lucide-react'
 import type { Exercise } from '../../workouts/library'
-import { videoIdFor } from '../../workouts/videos'
+import { videoFor } from '../../workouts/videos'
 import { Sheet } from './ui'
 
-// زر «فيديو الأداء»: يفتح مشغّل يوتيوب مضمّنًا داخل التطبيق بدل مغادرته لصفحة بحث.
+// زر «فيديو الأداء»: يفتح مشغّل يوتيوب مضمّنًا داخل التطبيق، مقصوصًا على أداء التمرين فقط
+// (start/end بالثواني، صوت مكتوم) بلا مقدمة أو كلام، ويعيد المقطع تلقائيًا.
 export default function ExerciseVideo({ e, block = false }: { e: Exercise; block?: boolean }) {
   const [open, setOpen] = useState(false)
-  const videoId = videoIdFor(e.id)
-  if (!videoId) return null
+  const clip = videoFor(e.id)
+  if (!clip) return null
+  const { videoId, start, end } = clip
   return (
     <>
       <button
@@ -26,14 +28,14 @@ export default function ExerciseVideo({ e, block = false }: { e: Exercise; block
             <div style={{ aspectRatio: '16 / 9', width: '100%', borderRadius: 12, overflow: 'hidden', background: '#000' }}>
               <iframe
                 title={`فيديو طريقة أداء ${e.ar}`}
-                src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&start=${start}&end=${end}&loop=1&playlist=${videoId}&rel=0&playsinline=1`}
                 style={{ width: '100%', height: '100%', border: 0 }}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
             </div>
             <a
-              href={`https://www.youtube.com/watch?v=${videoId}`}
+              href={`https://www.youtube.com/watch?v=${videoId}&t=${start}s`}
               target="_blank"
               rel="noreferrer"
               className="faint"

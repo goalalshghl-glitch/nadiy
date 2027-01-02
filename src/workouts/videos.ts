@@ -1,115 +1,124 @@
-// فيديوهات أداء التمارين — معرّفات يوتيوب جُلبت من نتائج بحث «<الاسم الإنجليزي> proper form»
-// في 2027-01-01، وتُحقّق من عنوان كل فيديو وأنه قابل للتضمين (oEmbed).
-// التضمين عبر youtube-nocookie داخل التطبيق؛ لا وسائط منسوخة في المستودع.
-export const EXERCISE_VIDEOS: Record<string, string> = {
-  bb_bench: '4Y2ZdHCOXok', // How to PROPERLY Bench Press for Growth (5 Easy Steps)
-  db_bench: '5Y3VZsLb1Ys', // How To Do Dumbbell Bench Press Correctly
-  incline_db_press: 'OC7Qs_SAO2E', // How To Do Incline Dumbbell Press Correctly
-  pushup: 'qusk7g3e2MM', // Perfect Push-up
-  machine_chest_press: 'P8Hx90LdGH4', // How to Use the Chest Press Machine (Proper Form)
-  cable_fly: 'hrh0K1Oo7Yc', // How to PROPERLY Cable Chest Fly (FIX THIS NOW!)
-  db_fly: 'QENKPHhQVi4', // How to Properly Do a DUMBBELL FLY | Mind Pump
-  pushup_plus: 'I2MM3UBAlU4', // Push Up Plus
-  serratus_punch: 'Waj7EC5yDyM', // Serratus Punch - Serratus Anterior Strengthening Exericse
-  lat_pulldown: 'SALxEARiMkw', // How to do Lat Pulldowns (AVOID MISTAKES!)
-  pullup: 'eGo4IYlbE5g', // The Perfect Pull Up  - Do it right!
-  bb_row: 'qXrTDQG1oUQ', // Bent-Over Barbell Row | Proper Form for a Bigger Back
-  db_row: 'ZRSGpBUVcNw', // How To Do Single Arm Dumbbell Rows
-  seated_cable_row: 'NYok5zjbDcw', // the correct way to do a low cable row for max gains
-  band_row: 'LSkyinhmA8k', // How To Do A Resistance Band Row
-  band_pulldown: '8zv8Pray4-w', // Lat Pulldown with Resistance Band
-  inverted_row: 'GdyhjXlxE-U', // How To PROPERLY Inverted Row For Muscle Gain
-  back_extension: 'H8Swl1N-uis', // STOP Doing Back Extensions Like This!
-  db_shrug: 'cJRVVxmytaM', // How To: Dumbbell Shrugs
-  bb_shrug: 'M_MjF5Nm_h4', // Barbell Shrug
-  db_ohp: 'vlFGTI5JzjI', // How To PROPERLY Dumbbell Shoulder Press (LEARN FAST)
-  bb_ohp: 'KP1sYz2VICk', // How to do the BARBELL OVERHEAD 'MILITARY' PRESS! | 2 Minute 
-  machine_shoulder_press: '3R14MnZbcpw', // How to PROPERLY Shoulder Machine Press (LEARN FAST)
-  pike_pushup: 'fXgou2W10ok', // How to Pike Push Up | Beginner (Progressions)
-  lateral_raise: 'Y29xKcze8Ik', // How to Perform Dumbbell Lateral Raise | Form Tutorial
-  cable_lateral_raise: 'BGw_YA3KiHs', // Cable Lateral Raise: The ONLY Guide You’ll Ever Need for 3D 
-  band_lateral_raise: 'yfNg5sFndbw', // Band Lateral Raise
-  face_pull: 'eTCBSFlCJ_s', // How to do a Face Pull | Proper Form & Technique | NASM
-  reverse_fly: 'evXOlgLTPCw', // Bent Over Dumbbell Reverse Fly
-  band_pull_apart: 'stwYTTPXubo', // How To Do Banded Pull-Aparts
-  db_curl: 'XE_pHwbst04', // Bicep Curls — (DUMBBELL FORM & TECHNIQUE)
-  bb_curl: 'ZQWL7omZh94', // Barbell Curl: Good vs. Bad Form
-  hammer_curl: '8XLxfXROrTo', // HOW TO: Dumbbell Hammer Curl (BICEPS PEAK BUILDER!) || PERFE
-  cable_curl: 'NFzTWp2qpiE', // How To Do Cable Bicep Curls - Full Video Tutorial and Step-b
-  band_curl: 'AaA7Yj3zHiU', // How to do Bicep curls with resistance bands | YuryFit
-  db_wrist_curl: '7ac_qmBjkFI', // How to Do Dumbbell Wrist Curls
-  reverse_wrist_curl: 'krZ6pWGZ8xo', // How to Do Dumbbell Reverse Wrist Curls
-  cable_pushdown: '_w-HpW70nSQ', // HOW TO: Cable Triceps Pushdown || 3 Golden Rules (FOR GROWTH
-  oh_db_extension: 'fYqswDVbJDg', // HOW TO: Overhead Triceps Extension (BEST EXERCISE FOR HUGE T
-  skull_crusher: 'RavQHfFxbdA', // How To: Skull Crusher (BUILD BIGGER TRICEPS!) || PERFECT FOR
-  bench_dip: '0326dy_-CzM', // How to Do Triceps Bench Dips
-  diamond_pushup: 'G2mlaEfpEIM', // How to Do a Close Grip Push-Up | Boot Camp Workout
-  band_pushdown: 'xW8L2POShSA', // Band Pushdowns
-  bb_squat: 'rrJIyZGlK8c', // How To Do A Barbell Back Squat
-  goblet_squat: 'meJSJEG_sT0', // Dumbbell Goblet Squat
-  bw_squat: 'P-yaD24bUE8', // Bodyweight Squat Tutorial - Proper Form and Technique
-  leg_press: 'FNTd_mxtWmo', // Proper Leg Press Form • Weight Lifting Exercises for Osteopo
-  rdl: '7j-2w4-P14I', // Romanian Deadlift | Nuffield Health
-  db_rdl: 'hQgFixeXdZo', // Dumbbell Romanian (RDL) Deadlift |TECHNIQUE for Beginners
-  hip_thrust: 'pF17m_CXfL0', // Hip Thrust Tutorial - Proper Form and Technique
-  glute_bridge: 'wPM8icPu6H8', // How To Do A Glute Bridge | The Right Way | Well+Good
-  split_squat: 'vgn7bSXkgkA', // How to do a Bulgarian Split Squat / Proper Setup
-  db_lunge: 'qQyCK_rxzN0', // How to Do Dumbbell Lunges Properly for Men - The Beginner's 
-  leg_curl: 't9sTSr-JYSs', // Beginner's Guide: Seated Leg Curl
-  leg_extension: 'swZQC689o9U', // How to Use Leg Extension Machine for Best Results
-  calf_raise: 'eMTy3qylqnE', // Calf Raise Exercise Demo
-  seated_calf_raise: '3ZRe_QpvRPg', // How To Do A Seated Calf Raise
-  single_leg_calf_raise: 'ElcvJ0kjt6c', // Single Leg Calf Raise Tutorial - Proper Form and Technique
-  cable_hip_adduction: 'EHq78mQYLbI', // Cable Hip Abduction & Adduction
-  copenhagen_plank: '5Hs7AfiMXgs', // Copenhagen Planks for Strength and Reducing Risk of Groin In
-  plank: '6LqqeBtFn9M', // How to do the perfect PLANK: technique and common mistakes
-  side_plank: 'NXr4Fw8q60o', // How to Do a Side Plank | Ab Workout
-  russian_twist: '9V9csctSKj0', // How To Do The Russian Twist Properly & The Best Progression 
-  cable_woodchopper: 'iWxTGXIViro', // Cable Woodchopper
-  pallof_press: '_2xWmYNnFS8', // How to Do the Pallof Press (Perfect Form for a Stronger Core
-  dead_bug: 'zechBkcIMf0', // The Dead Bug Exercise - The Key to Core Strength and Back Re
-  crunch: 'O0pIQ2UqeCY', // Abdominal Crunch
-  hanging_knee_raise: 'l7OroezzX9k', // Hanging Knee Raise Tutorial - Proper Form and Technique
-  cable_crunch: 'ToJeyhydUxU', // Cable Crunch: Do It Right!
-  deadlift: 'r4MzxtBKyNE', // How To Perfect Your Deadlift | Form Check | Men's Health
-  kb_swing: 'bDCeXbMJVNs', // How To Kettlebell Swing (in 3 minutes)
-  db_thruster: '-rHJkjHUbmo', // Dumbbell Thruster Demo - CrossFit
-  burpee: 'G2hv_NYhM-A', // How To Do Burpees With Proper Form
-  treadmill_walk: 'jkJkmy8IHXU', // How to Walk Properly on a Treadmill to Reduce Pain
-  bike: 'NwwDBARCGgo', // How To Use The Stationary Bike
-  brisk_walk: 'nnk0SKH5ToA', // How Fast Is a Brisk Walk
-  jumping_jacks: 'uLVt6u15L98', // How to do a Jumping Jack  | Proper Form & Technique | NASM
-  arm_circles: 'UVMEnIaY8aU', // Arm Circles Exercise
-  hip_hinge_drill: '2W_gXhut5S8', // How to Do a Hip Hinge: A Guide from Physical Therapists
-  bw_squat_warmup: 'EG4YKX3-Ygk', // Squat Warm up Routine | Anatomy View
-  hamstring_stretch: 'aJvfeuu71gw', // Hamstring Stretch Seated
-  hip_flexor_stretch: 'ktgtEWGhFd8', // How to PROPERLY Perform the Kneeling Hip Flexor Stretch With
-  chest_doorway_stretch: 'B9uY01NoqBg', // Doorway Stretch
-  child_pose: 'kH12QrSGedM', // Child Pose
-  scap_pushup: 'NKekqeudgWs', // Scap Push ups
-  forearm_wall_slide: 'Axw6kLy08Cg', // Forearm wall slides - HD - Proper form
-  band_serratus_punch: 'NkTWEsXgDlY', // Standing Serratus Punches with Band
-  cable_shrug: 'JxaV9n9l2Y8', // Cable Shrug - The Proper Lift - BPI Sports
-  incline_db_shrug: 'J4wEVDwZsoE', // Incline Dumbbell Shrug
-  prone_y_raise: 'YpE7HmoJ2wY', // How to do a Prone Y Raise
-  farmers_carry: '1uOs1hP3u4A', // How To Do The Farmers Walk Exercise PROPERLY
-  superman: 'eKB5rv5c7FQ', // Core Exercise: Superman
-  bird_dog: 'QABW99qPiNM', // Bird Dog Exercise | Improve Your Core and Balance
-  good_morning: 'sAAn3y-qxP4', // Good Mornings Tutorial - Proper Form and Technique
-  reverse_pec_deck: '-TKqxK7-ehc', // How to PROPERLY Reverse Pec Deck Fly
-  cable_rear_fly: 'FeERX9UwspY', // How To PROPERLY Do Rear Delt Cable Flys
-  prone_t_raise: 'i-jEU2pBdzM', // Prone T Raise
-  dead_hang: 'dOCQjaasbGs', // Dead Hang | Proper Form Tutorial
-  reverse_curl: 'ZG2n5IcYIcY', // How To: Reverse Barbell Curl
-  db_calf_raise: 'hPA98_r-6e4', // Standing DB Calf Raises (Exercise Library)
-  bb_calf_raise: '3UWi44yN-wM', // How To: Standing Barbell Calf Raise
-  leg_press_calf: '-pktcXXJo7A', // How to PROPERLY Calf Raise on The Leg Press Machine
-  machine_hip_adduction: 'fwpMYCWdUNY', // How to PROPERLY Use The Adductor Machine
-  side_lying_adduction: 'lhwT35sshrI', // Side Lying Hip Adduction
-  band_hip_adduction: '7eymv69GtzE', // Banded Hip Adduction
-  cossack_squat: 'MJvazUpmdZU', // Cossack Squat | Hip Mobilization Exercise
-  bicycle_crunch: 'Or3BkGOTt8Y', // Strengthening the core: Bicycle Crunch
-  heel_touches: 'i-BBrCVNT9A', // How to Do: HEEL TOUCH
+// فيديوهات أداء التمارين — مقاطع يوتيوب مقصوصة على أداء التمرين فقط (بلا مقدمة أو كلام)،
+// ونفس الشخص قد ما أمكن: الأساسي عارض مكتبة Renaissance Periodization القصيرة (47 تمرينًا)،
+// ثم Scott Herman (20)، ثم بدائل متخصصة (41) حيث غاب المتغير الصحيح عندهما.
+// القص بتضمين youtube-nocookie بمعاملات start/end وكتم الصوت؛ لا وسائط منسوخة في المستودع،
+// والتشغيل يحتاج إنترنت وقت المشاهدة. حُددت الثواني بفحص المدة والإطارات/الفصول/الترجمة في 2027-01-02،
+// وتُحقّق أن كل مقطع قابل للتضمين (oEmbed). حدود القص في المقاطع الطويلة تقريبية ±1–2 ثانية.
+export interface ExerciseVideoClip {
+  videoId: string
+  start: number // ثانية بداية الأداء
+  end: number // ثانية نهاية الأداء
 }
 
-export const videoIdFor = (exerciseId: string): string | undefined => EXERCISE_VIDEOS[exerciseId]
+export const EXERCISE_VIDEOS: Record<string, ExerciseVideoClip> = {
+  bb_bench: { videoId: 'gMgvBspQ9lk', start: 0, end: 13 }, // [RP] Medium Grip Bench Press
+  db_bench: { videoId: 'YQ2s_Y7g5Qk', start: 0, end: 10 }, // [RP] Flat Dumbbell Bench Press
+  incline_db_press: { videoId: '5CECBjd7HLQ', start: 0, end: 12 }, // [RP] Incline Dumbbell Press
+  pushup: { videoId: 'mm6_WcoCVTA', start: 0, end: 10 }, // [RP] Pushup
+  machine_chest_press: { videoId: 'NwzUje3z0qY', start: 0, end: 11 }, // [RP] Machine Chest Press
+  cable_fly: { videoId: '4mfLHnFL0Uw', start: 0, end: 11 }, // [RP] Cable Flye
+  db_fly: { videoId: 'JFm8KbhjibM', start: 0, end: 17 }, // [RP] Flat Dumbbell Flye
+  pushup_plus: { videoId: 'RFbjeyq_ZPc', start: 2, end: 14 }, // [E3 Rehab Exercise Library] Push Up Plus
+  serratus_punch: { videoId: 'a78ql3Lylzk', start: 0, end: 11 }, // [The Setup - Golf Performance by Tiffany] Cable Serratus Punch
+  scap_pushup: { videoId: 'rVPxe6K_8Ww', start: 1, end: 18 }, // [The Active Life] Scap Pushups
+  forearm_wall_slide: { videoId: 'WIdjSjzNS2A', start: 23, end: 31 }, // [The Active Life] Serratus Wall Slides
+  band_serratus_punch: { videoId: 'NkTWEsXgDlY', start: 10, end: 24 }, // [The Active Life] Standing Serratus Punches with Band
+  lat_pulldown: { videoId: 'EUIri47Epcg', start: 0, end: 14 }, // [RP] Normal Grip Pulldown
+  pullup: { videoId: 'iWpoegdfgtc', start: 0, end: 10 }, // [RP] Normal Grip Pullup
+  bb_row: { videoId: '6FZHJGzMFEc', start: 0, end: 15 }, // [RP] Barbell Bent Over Row
+  db_row: { videoId: 'DMo3HJoawrU', start: 0, end: 13 }, // [RP] Single Arm Supported Dumbbell Row
+  seated_cable_row: { videoId: 'UCXxvVItLoM', start: 0, end: 17 }, // [RP] Seated Cable Row
+  band_row: { videoId: 'UNIio_9Xf_Y', start: 0, end: 10 }, // [E3 Rehab Exercise Library] Standing Banded Row
+  band_pulldown: { videoId: 'MDAk3N1wEfI', start: 0, end: 9 }, // [OPEX Fitness] Banded Lat Pulldown - OPEX Exercise Library
+  inverted_row: { videoId: 'KOaCM1HMwU0', start: 0, end: 13 }, // [RP] Inverted Row
+  back_extension: { videoId: '5_ejbGfdAQE', start: 0, end: 12 }, // [RP] 45 Degree Back Raise
+  db_shrug: { videoId: '_t3lrPI6Ns4', start: 0, end: 10 }, // [RP] Dumbbell Shrug
+  bb_shrug: { videoId: 'M_MjF5Nm_h4', start: 0, end: 11 }, // [RP] Barbell Shrug
+  cable_shrug: { videoId: 'YykmcX2b-LY', start: 0, end: 8 }, // [RP] Cable Shrug
+  incline_db_shrug: { videoId: '35wAsOWCyVM', start: 0, end: 8 }, // [FITASTIC] Incline Dumbbell Shrug
+  prone_y_raise: { videoId: 'MDoscBljij4', start: 15, end: 32 }, // [CMP Gyms] How To Perform Prone Y Raises
+  farmers_carry: { videoId: 'Tgi5SNDbBZQ', start: 86, end: 109 }, // [Scott] How To: Farmers Walk
+  superman: { videoId: 'W8vlZfmxOpM', start: 0, end: 4 }, // [OPEX Fitness] Superman Hold - OPEX Exercise Library
+  bird_dog: { videoId: 'FWjz8ozyVq8', start: 0, end: 17 }, // [OPEX Fitness] 2 Point Bird Dog
+  good_morning: { videoId: 'dEJ0FTm-CEk', start: 0, end: 15 }, // [RP] High Bar Good Morning
+  db_ohp: { videoId: 'HzIiNhHhhtA', start: 0, end: 13 }, // [RP] Seated Dumbbell Shoulder Press
+  bb_ohp: { videoId: 'G2qpTG1Eh40', start: 0, end: 11 }, // [RP] Standing Barbell Shoulder Press
+  machine_shoulder_press: { videoId: 'WvLMauqrnK8', start: 0, end: 13 }, // [RP] Machine Shoulder Press
+  pike_pushup: { videoId: 'xX9bSZyy3IA', start: 0, end: 12 }, // [FitnessFAQs Daniel] Your Shoulders Need Pike Push-Ups
+  lateral_raise: { videoId: 'OuG1smZTsQQ', start: 0, end: 11 }, // [RP] Lateral Raise
+  cable_lateral_raise: { videoId: 'lq7eLC30b9w', start: 0, end: 10 }, // [RP] Leaning Cable Lateral Raise
+  band_lateral_raise: { videoId: 'ggiz80ZzNr0', start: 1, end: 16 }, // [CMP Gyms] Band Lateral Raises
+  face_pull: { videoId: '-MODnZdnmAQ', start: 0, end: 11 }, // [RP] Cable Rope Facepull
+  reverse_fly: { videoId: '34gVHrkaiz0', start: 0, end: 11 }, // [RP] Bent Lateral Raise
+  band_pull_apart: { videoId: 'pASXdGKh-nc', start: 0, end: 9 }, // [OPEX Fitness] Band Pull Apart - Opex Exercise Library
+  reverse_pec_deck: { videoId: '5YK4bgzXDp0', start: 0, end: 13 }, // [RP] Machine Reverse Flye
+  cable_rear_fly: { videoId: 'qz1OLup4W_M', start: 0, end: 11 }, // [RP] Cable Single Arm Rear Delt Raise
+  prone_t_raise: { videoId: 'qZ9HUW7RZC4', start: 0, end: 9 }, // [OPEX Fitness] Prone T on Bench - Opex Exercise Library
+  db_curl: { videoId: 'iixND1P2lik', start: 0, end: 14 }, // [RP] Alternating Dumbbell Curl
+  bb_curl: { videoId: 'JnLFSFurrqQ', start: 0, end: 14 }, // [RP] Barbell Curl Normal Grip
+  hammer_curl: { videoId: 'XOEL4MgekYE', start: 0, end: 13 }, // [RP] Hammer Curl
+  cable_curl: { videoId: 'opFVuRi_3b8', start: 0, end: 14 }, // [RP] Cable EZ Bar Curl
+  band_curl: { videoId: '0hZboUNuogA', start: 0, end: 11 }, // [OPEX Fitness] Banded Bicep Curl
+  db_wrist_curl: { videoId: '2wPpcJBe03o', start: 0, end: 13 }, // [RP] Dumbbell Bench Wrist Curl
+  reverse_wrist_curl: { videoId: 'osYPwlBiCRM', start: 0, end: 10 }, // [Ellipse Athletics] Dumbbell Reverse Wrist Curl
+  dead_hang: { videoId: '0Bx_Ap7-EwU', start: 0, end: 8 }, // [OPEX Fitness] Dead Hang
+  reverse_curl: { videoId: 'SQOsKWSHTMo', start: 50, end: 74 }, // [Scott] How To: Reverse Grip Straight-Bar Bicep Curl
+  cable_pushdown: { videoId: '6Fzep104f0s', start: 0, end: 12 }, // [RP] Cable Triceps Pushdown
+  oh_db_extension: { videoId: '-Vyt2QdsR7E', start: 76, end: 89 }, // [Scott] How To: Standing Overhead Dumbbell Tricep Extension
+  skull_crusher: { videoId: 'l3rHYPtMUo8', start: 0, end: 14 }, // [RP] Barbell Skullcrusher
+  bench_dip: { videoId: 'c3ZGl4pAwZ4', start: 48, end: 63 }, // [Scott] How To: Bench Dip
+  diamond_pushup: { videoId: 'Lz1aFtuNvEQ', start: 0, end: 12 }, // [RP] Narrow Pushup
+  band_pushdown: { videoId: 'rdEIMo7EKyA', start: 0, end: 8 }, // [OPEX Fitness] Banded Tricep Pushdown
+  bb_squat: { videoId: 'i7J5h7BJ07g', start: 0, end: 10 }, // [RP] High Bar Squat
+  goblet_squat: { videoId: 'MeIiIdhvXT4', start: 62, end: 80 }, // [Scott] How To: Goblet Squat
+  bw_squat: { videoId: 'jQr-Zo4m0os', start: 40, end: 52 }, // [Scott] How To: Air Squat
+  leg_press: { videoId: 'yZmx_Ac3880', start: 0, end: 11 }, // [RP] Leg Press
+  rdl: { videoId: 'CN_7cz3P-1U', start: 0, end: 15 }, // [RP] Stiff Legged Deadlift
+  db_rdl: { videoId: 'FQKfr1YDhEk', start: 62, end: 90 }, // [Scott] How To: Dumbbell Romanian Deadlift
+  hip_thrust: { videoId: 'EF7jXP17DPE', start: 0, end: 11 }, // [RP] Barbell Hip Thrust
+  glute_bridge: { videoId: '8bbE64NuDTU', start: 104, end: 129 }, // [Scott] How To: Glute Bridge
+  split_squat: { videoId: 'jNihW0WDIL4', start: 0, end: 9 }, // [RP] Split Squat
+  db_lunge: { videoId: 'eFWCn5iEbTU', start: 0, end: 10 }, // [RP] Dumbbell Walking Lunge
+  leg_curl: { videoId: 'n5WDXD_mpVY', start: 0, end: 13 }, // [RP] Lying Leg Curl
+  leg_extension: { videoId: 'm0FOpMEgero', start: 0, end: 11 }, // [RP] Leg Extension
+  calf_raise: { videoId: '3UWi44yN-wM', start: 30, end: 45 }, // [Scott] How To: Standing Barbell Calf Raise
+  cable_hip_adduction: { videoId: '5Mkus4JdXDE', start: 41, end: 60 }, // [Scott] How To: Hip Adduction (LF Cable)
+  copenhagen_plank: { videoId: 'aDsaGBnvDQo', start: 0, end: 11 }, // [E3 Rehab] Copenhagen Plank
+  single_leg_calf_raise: { videoId: 'ORT4oJ_R8Qs', start: 26, end: 34 }, // [Scott] How To: Single-Leg Calf Raise
+  db_calf_raise: { videoId: 'ADIDoYt_ko4', start: 0, end: 13 }, // [OPEX Fitness] Dumbbell Standing Calf Raise
+  bb_calf_raise: { videoId: '3UWi44yN-wM', start: 38, end: 55 }, // [Scott] How To: Standing Barbell Calf Raise
+  seated_calf_raise: { videoId: '3ZRe_QpvRPg', start: 0, end: 15 }, // [PureGym] How To Do A Seated Calf Raise
+  leg_press_calf: { videoId: 'KxEYX_cuesM', start: 0, end: 13 }, // [RP] Leg Press Calves
+  machine_hip_adduction: { videoId: 'GmRSV_n2E_0', start: 102, end: 116 }, // [Scott] How To: Hip Adduction (Cybex)
+  side_lying_adduction: { videoId: 'IRTOxKB6h2s', start: 0, end: 11 }, // [E3 Rehab] Copenhagen Adductor Exercise: Level 1 - Side Lying Leg Raise (FIFA 11+
+  band_hip_adduction: { videoId: 'hG-d8uSJme4', start: 0, end: 17 }, // [E3 Rehab] Resisted Hip Adduction
+  cossack_squat: { videoId: 'tpczTeSkHz0', start: 37, end: 46 }, // [FitnessFAQs Daniel] How to Cossack Squat Mobility Exercise: Tutorial & Progressions
+  plank: { videoId: 'pSHjTRCQxIw', start: 39, end: 53 }, // [Scott] How To: Plank
+  side_plank: { videoId: 'Oe9Tp9SvTCE', start: 0, end: 18 }, // [PureGym] How To Do A Side Plank
+  russian_twist: { videoId: '99T1EfpMwPA', start: 0, end: 20 }, // [PureGym] How To Do A Russian Twist
+  cable_woodchopper: { videoId: 'pAplQXk3dkU', start: 83, end: 98 }, // [Scott] How To: Oblique Twist "Wood Chopper" (LF CAble)
+  pallof_press: { videoId: 'HXrLaqNIkTs', start: 0, end: 11 }, // [PureGym] How To Do A Pallof Press
+  dead_bug: { videoId: 'BZYaCzbP09M', start: 0, end: 19 }, // [E3 Rehab] Dead Bug
+  crunch: { videoId: 'NGRKFMKhF8s', start: 53, end: 68 }, // [Scott] How To: Floor Crunch
+  hanging_knee_raise: { videoId: 'RD_A-Z15ER4', start: 0, end: 9 }, // [RP] Hanging Knee Raise
+  cable_crunch: { videoId: '6GMKPQVERzw', start: 0, end: 10 }, // [RP] Rope Crunch
+  bicycle_crunch: { videoId: 'wnuLak2onoA', start: 0, end: 19 }, // [PureGym] AB EXERCISE - How to do a bicycle crunch
+  heel_touches: { videoId: '9bR-elyolBQ', start: 19, end: 34 }, // [Leap Fitness] How to Do: HEEL TOUCH
+  deadlift: { videoId: 'AweC3UaM14o', start: 0, end: 11 }, // [RP] Deadlift
+  kb_swing: { videoId: '1FjAoO5McVI', start: 0, end: 19 }, // [PureGym] How To Do A Kettlebell Swing (Two Handed)
+  db_thruster: { videoId: 'sLIswEpOHng', start: 0, end: 7 }, // [OPEX Fitness] Dumbbell Thruster
+  burpee: { videoId: 'hX9z7uUBJOY', start: 67, end: 85 }, // [Scott] How To: Burpee
+  treadmill_walk: { videoId: 'Zr6HSJDyxMs', start: 71, end: 93 }, // [Scott] Treadmill Cardio-Agility Routine!
+  bike: { videoId: 'NwwDBARCGgo', start: 22, end: 29 }, // [PureGym] How To Use The Stationary Bike
+  brisk_walk: { videoId: 'q3JYT_jKs7Y', start: 59, end: 69 }, // [SIKANA English] How to Walk Faster | Power Walking
+  jumping_jacks: { videoId: 'ttVmvj88Zwc', start: 0, end: 11 }, // [PureGym] How To Do Jumping Jacks
+  arm_circles: { videoId: 'bP52FXTlzjA', start: 58, end: 71 }, // [Scott] How To: Arm Circles
+  hip_hinge_drill: { videoId: 'Gs6--_Mk3WE', start: 5, end: 23 }, // [Medbridge] How to Do a Standing Hip Hinge | Medbridge
+  bw_squat_warmup: { videoId: 'jQr-Zo4m0os', start: 38, end: 54 }, // [Scott] How To: Air Squat
+  hamstring_stretch: { videoId: 'CkFEKzlu6w8', start: 6, end: 20 }, // [FitnessFAQs] Hamstring Stretches
+  hip_flexor_stretch: { videoId: 'TNs9KLKxVz4', start: 14, end: 22 }, // [FitnessFAQs] Hip Flexor Stretches: Stretching in 60 Seconds
+  chest_doorway_stretch: { videoId: 'B9uY01NoqBg', start: 18, end: 36 }, // [Baptist Health] Doorway Stretch
+  child_pose: { videoId: 'DMwRPGMPB10', start: 8, end: 22 }, // [Leap Fitness] How to Do: CHILD POSE
+}
+
+export const videoFor = (exerciseId: string): ExerciseVideoClip | undefined => EXERCISE_VIDEOS[exerciseId]

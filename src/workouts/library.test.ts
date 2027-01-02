@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EXERCISE_LIST, alternativesFor, canDo, searchExercises } from './library'
 import { GROUP_AR, MUSCLE_AR, availableEquipment } from './muscles'
 import { REFERENCES } from '../references/references'
-import { EXERCISE_VIDEOS, videoIdFor } from './videos'
+import { EXERCISE_VIDEOS, videoFor } from './videos'
 
 describe('مكتبة التمارين', () => {
   it('المعرفات فريدة والبيانات كاملة', () => {
@@ -49,9 +49,13 @@ describe('مكتبة التمارين', () => {
     expect(alts.map((a) => a.id)).toContain('pushup')
     expect(alts.every((a) => canDo(a, av))).toBe(true)
   })
-  it('كل تمرين له فيديو أداء بمعرّف يوتيوب صحيح', () => {
+  it('كل تمرين له مقطع يوتيوب مقصوص على الأداء بقص صالح', () => {
     for (const e of EXERCISE_LIST) {
-      expect(videoIdFor(e.id), e.id).toMatch(/^[A-Za-z0-9_-]{11}$/)
+      const clip = videoFor(e.id)
+      expect(clip, e.id).toBeDefined()
+      expect(clip!.videoId, e.id).toMatch(/^[A-Za-z0-9_-]{11}$/)
+      expect(clip!.start, e.id).toBeGreaterThanOrEqual(0)
+      expect(clip!.end, e.id).toBeGreaterThan(clip!.start)
     }
     expect(Object.keys(EXERCISE_VIDEOS).length).toBe(EXERCISE_LIST.length)
   })
