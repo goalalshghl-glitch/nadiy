@@ -27,7 +27,7 @@ describe('صفحة التمارين: خريطة العضلات', () => {
     expect(screen.getByAltText('الجسم الأمامي')).toBeTruthy()
   })
 
-  it('ضغط الصدر يظلله أحمر ويعرض تمارين الصدر وزر فيديو الأداء', () => {
+  it('ضغط الصدر يظلله أحمر ويعرض تمارين الصدر وزر عرض الحركة', () => {
     renderTrain()
     const chest = screen.getAllByRole('button', { name: 'الصدر' })[0]
     fireEvent.click(chest)
@@ -37,12 +37,10 @@ describe('صفحة التمارين: خريطة العضلات', () => {
     expect(mask).toBeTruthy()
     expect(mask.src).toContain('data:image/png;base64,')
     expect(screen.getByText(/تمارين الصدر/)).toBeTruthy()
-    const video = screen.getAllByRole('button', { name: /فيديو طريقة أداء/ })[0]
-    fireEvent.click(video)
-    const frame = document.querySelector('iframe') as HTMLIFrameElement
-    expect(frame).toBeTruthy()
-    expect(frame.src).toContain('youtube-nocookie.com/embed/')
-    expect(frame.src).not.toContain('results?search_query')
+    const demo = screen.getAllByRole('button', { name: /عرض حركة/ })[0]
+    fireEvent.click(demo)
+    expect(screen.getByRole('img', { name: /عرض حركة/ })).toBeTruthy()
+    expect(document.querySelector('iframe')).toBeNull()
   })
 
   it('ضغط عضلة يعرض تمارينها الأساسية فقط دون المساعدة', () => {
